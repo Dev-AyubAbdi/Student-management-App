@@ -2,7 +2,6 @@ import { useState } from "react";
 import { StudentsLists } from "./StudentsLists";
 import { toast } from "react-toastify";
 
-
 export const Students = () => {
   const [studentName, setStudentname] = useState("");
   const [studentEmail, setStudentEmail] = useState("");
@@ -11,17 +10,17 @@ export const Students = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
   };
+
   const handleAdd = () => {
     if (!studentName) {
-      toast.error('Please Insert Student')
+      toast.error("Please Insert Student");
       return;
     }
-    const newStudents = { studentEmail, studentName };
+    const newStudents = { id: Date.now(), studentEmail, studentName };
     setStudent([...students, newStudents]);
-    toast.success("Procced sucessfuly!")
+    toast.success("Procced sucessfuly!");
 
-   setStudentname(''),
-   setStudentEmail('')
+    setStudentname(""), setStudentEmail("");
   };
 
   return (
@@ -66,9 +65,14 @@ export const Students = () => {
           Students List
         </h2>
         {students.map((student) => (
-        <div className="border p-3 mt-4 rounded-lg w-full">
-              <StudentsLists key={student} student={student} />
-        </div>
+          <div className="border p-3 mt-4 rounded-lg w-full">
+            <StudentsLists
+              key={student}
+              setStudent={setStudent}
+              students={students}
+              student={student}
+            />
+          </div>
         ))}
       </div>
     </div>
