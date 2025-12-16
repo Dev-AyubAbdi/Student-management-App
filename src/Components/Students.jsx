@@ -11,7 +11,7 @@ export const Students = () => {
     e.preventDefault();
   };
 
-  const handleAdd = () => {
+     const handleAdd = () => {
     if (!studentName) {
       toast.error("Please Insert Student");
       return;
@@ -22,6 +22,7 @@ export const Students = () => {
 
     setStudentname(""), setStudentEmail("");
   };
+ 
 
   return (
     <div className="max-w-7xl  mx-auto">
@@ -62,16 +63,15 @@ export const Students = () => {
       </h2>
       <div className="pt-10">
         <h2 className="pt-5 text-2xl font-semibold text-blue-950">
-          Students List
+        
         </h2>
-        {students.map((student) => (
+        {
+            students.length > 0 ? (<p className="pt-5 text-2xl font-semibold text-blue-950">Students List</p>) : <p className="pt-5 text-2xl font-semibold text-blue-950">No students available.</p>
+        }
+        {
+        students.map((student) => (
           <div className="border p-3 mt-4 rounded-lg w-full">
-            <StudentsLists
-              key={student}
-              setStudent={setStudent}
-              students={students}
-              student={student}
-            />
+            <StudentsLists key={student} setStudent={setStudent} students={students} student={student} />
           </div>
         ))}
       </div>
